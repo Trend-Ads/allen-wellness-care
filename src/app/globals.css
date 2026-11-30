@@ -208,3 +208,8 @@
 @media(max-width:900px){.testimonials-gradient-overlay{background:linear-gradient(0deg,rgba(18,24,18,0.95) 0%,rgba(18,24,18,0.75) 55%,rgba(18,24,18,0.3) 100%)}.testimonials-container{justify-content:center;min-height:580px;align-items:flex-end}.testimonials-content{max-width:100%}}
 
 .contact-details{display:grid;gap:8px;margin-top:16px;font-style:normal;font-size:15px;overflow-wrap:anywhere}.contact-details a{width:fit-content;text-decoration:underline;text-underline-offset:4px}.focused-services{display:flex;flex-wrap:wrap;gap:16px 8%;border-top:1px solid #bcbeb1;margin-top:36px;padding-top:20px;font:clamp(24px,3vw,44px) var(--serif)}
+
+@keyframes marqueeFlow{0%{transform:translateX(0)}100%{transform:translateX(-33.333%)}}
+.animate-press-flow{display:flex;width:max-content;animation:marqueeFlow 24s linear infinite}
+.animate-press-flow:hover{animation-play-state:paused}
+
