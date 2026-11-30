@@ -18,13 +18,12 @@ export function Motion(){useEffect(()=>{
         .from(".hero-copy,.hero-actions>a,.scroll-note",{opacity:0,y:10,stagger:.1,duration:.65},.65);
       gsap.utils.toArray<HTMLElement>(".reveal").forEach(el=>gsap.from(el,{opacity:0,y:20,duration:.8,scrollTrigger:{trigger:el,start:"top 96%",once:true}}));
       gsap.utils.toArray<HTMLElement>(".photo-reveal").forEach(el=>gsap.from(el,{clipPath:"inset(5% 0 0 0)",duration:1,scrollTrigger:{trigger:el,start:"top 94%",once:true}}));
-      if(matchMedia("(min-width:800px)").matches)gsap.fromTo(".break-photo",{yPercent:-3},{yPercent:3,ease:"none",scrollTrigger:{trigger:".image-break",scrub:true,start:"top bottom",end:"bottom top"}});
     });return ()=>ctx.revert();
   });return ()=>media.revert();
 },[]);return null}
 
 export function Navigation(){const [solid,setSolid]=useState(false);const menu=useRef<HTMLDialogElement>(null);
-  useEffect(()=>{const update=()=>setSolid(window.scrollY>40);update();window.addEventListener("scroll",update,{passive:true});return ()=>window.removeEventListener("scroll",update)},[]);
+  useEffect(()=>{const update=()=>setSolid(window.scrollY>25);update();window.addEventListener("scroll",update,{passive:true});return ()=>window.removeEventListener("scroll",update)},[]);
   function show(){menu.current?.showModal();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)gsap.fromTo(".mobile-menu nav a",{opacity:0,y:12},{opacity:1,y:0,stagger:.045,duration:.3,overwrite:true})}
   return <><header className={solid?"site-header solid":"site-header"}><Brand/><nav aria-label="Main navigation">{links.map(([name,id])=><a key={id} href={"#"+id}>{name}</a>)}</nav><a className="nav-book" href="#booking">Book an Appointment <ArrowUpRight size={16}/></a><button className="menu-toggle" aria-label="Open navigation" onClick={show}><Menu/></button></header><dialog className="mobile-menu" ref={menu}><button autoFocus className="dismiss" aria-label="Close navigation" onClick={()=>menu.current?.close()}><X/></button><nav aria-label="Mobile navigation">{[...links,["Book an Appointment","booking"]].map(([name,id])=><a key={id} href={"#"+id} onClick={()=>menu.current?.close()}>{name}<ArrowUpRight/></a>)}</nav></dialog></>
 }
