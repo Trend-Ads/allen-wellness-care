@@ -1,6 +1,6 @@
 import {Services} from "@/components/Services";
 import {Navigation,Motion} from "@/components/Interactions";
-import {Hero,Introduction,Footer} from "@/components/Sections";
+import {Hero,Footer} from "@/components/Sections";
 import {InteractiveAppSection} from "@/components/InteractiveAppSection";
 import {KeyHighlights} from "@/components/Highlights";
 import {Testimonials} from "@/components/Testimonials";
@@ -16,7 +16,6 @@ export default function Home(){
       <main id="main">
         <Hero/>
         <InteractiveAppSection/>
-        <Introduction/>
         <Services/>
         <KeyHighlights/>
         <Testimonials/>

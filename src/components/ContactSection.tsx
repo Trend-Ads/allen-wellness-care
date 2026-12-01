@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Clock, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Clock, CheckCircle2, Phone, Mail, MapPin } from "lucide-react";
 
 export function ContactBooking() {
   const [submitted, setSubmitted] = useState(false);
@@ -60,12 +60,32 @@ export function ContactBooking() {
               <div className="working-hours-body">
                 <div className="working-hours-row">
                   <span className="day-name">Monday - Saturday</span>
-                  <span className="day-time">8:00 AM - 5:00 PM</span>
+                  <span className="day-time">10:00 AM - 6:00 PM</span>
                 </div>
                 <div className="working-hours-row">
                   <span className="day-name">Sunday</span>
                   <span className="day-time">Closed</span>
                 </div>
+              </div>
+            </div>
+
+            {/* Direct Contact Details */}
+            <div className="contact-direct-list">
+              <div className="contact-direct-item">
+                <Phone size={16} strokeWidth={2.1} aria-hidden="true" />
+                <div className="contact-direct-links">
+                  <a href="tel:+918921846831">+91 89218 46831</a>
+                  <span>/</span>
+                  <a href="tel:+919946136831">+91 99461 36831</a>
+                </div>
+              </div>
+              <div className="contact-direct-item">
+                <Mail size={16} strokeWidth={2.1} aria-hidden="true" />
+                <a href="mailto:allenwellnesscare@gmail.com">allenwellnesscare@gmail.com</a>
+              </div>
+              <div className="contact-direct-item">
+                <MapPin size={16} strokeWidth={2.1} aria-hidden="true" />
+                <span>Swaraj Round, near MG Road</span>
               </div>
             </div>
           </div>

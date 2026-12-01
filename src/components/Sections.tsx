@@ -113,25 +113,6 @@ export function Introduction(){
                   <strong className="about-phone-num">+91 89218 46831</strong>
                 </div>
               </a>
-
-              <div className="about-founder-box">
-                <div className="about-avatar-wrap">
-                  <svg viewBox="0 0 80 80" className="w-full h-full object-cover" fill="none">
-                    <circle cx="40" cy="40" r="40" fill="#e88952"/>
-                    <path d="M40 46c-16 0-28 10-28 26v8h56v-8c0-16-12-26-28-26z" fill="#343d32"/>
-                    <circle cx="40" cy="30" r="16" fill="#f8d3b8"/>
-                    <path d="M25 28c0-10 7-18 17-18s17 8 17 18c0 4-1 9-3 12-3-8-8-12-14-12s-11 4-14 12c-2-3-3-8-3-12z" fill="#4a2e18"/>
-                    <path d="M33 34c1.5 2 4.5 2 6 0" stroke="#8c4b28" strokeWidth="2" strokeLinecap="round"/>
-                    <circle cx="34" cy="28" r="2" fill="#343d32"/>
-                    <circle cx="44" cy="28" r="2" fill="#343d32"/>
-                    <path d="M37 38c2 1.5 4 1.5 6 0" stroke="#c45c38" strokeWidth="2.5" strokeLinecap="round"/>
-                  </svg>
-                </div>
-                <div>
-                  <strong className="about-founder-name">Leslie Alexander</strong>
-                  <span className="about-founder-role">Co Founder</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>

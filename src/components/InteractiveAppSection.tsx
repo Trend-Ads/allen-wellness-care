@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
-  Sparkles,
   Volume2,
   VolumeX,
   ChevronLeft,
@@ -11,7 +10,6 @@ import {
   Check,
   CheckCircle2,
   ArrowUpRight,
-  Send,
   X,
   Leaf,
   Flower2,
@@ -21,35 +19,6 @@ import {
 import { treatments as SPA_SERVICES } from "./treatment-menu";
 
 type ServiceItem = (typeof SPA_SERVICES)[number];
-
-interface ChatMessage {
-  id: string;
-  sender: "concierge" | "guest";
-  text: string;
-  badge?: string;
-  time: string;
-}
-
-const PRESET_QUESTIONS = [
-  {
-    id: "pressure",
-    question: "Which massage uses firmer pressure?",
-    reply: SPA_SERVICES[1].description,
-    badge: SPA_SERVICES[1].price,
-  },
-  {
-    id: "butterfly",
-    question: "What is a four-hand butterfly massage?",
-    reply: SPA_SERVICES[2].description,
-    badge: SPA_SERVICES[2].price,
-  },
-  {
-    id: "scrub",
-    question: "How long is the scrub and oil massage?",
-    reply: "The session lasts 1 hour 30 minutes and includes a body scrub followed by an oil massage.",
-    badge: SPA_SERVICES[3].price,
-  },
-];
 
 const PRESS_LOGOS = [
   { name: "VOGUE", sub: "WELLNESS & SPA" },
@@ -73,17 +42,6 @@ export function InteractiveAppSection() {
   const [bookingService, setBookingService] = useState<ServiceItem | null>(null);
   const [selectedTimeSlot, setSelectedTimeSlot] = useState("02:30 PM");
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
-
-  // In-phone Interactive Concierge Chat
-  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
-    {
-      id: "initial",
-      sender: "concierge",
-      text: "Namaste. I'm Elena, your Allen Sanctuary concierge. How may we craft your healing journey today?",
-      time: "9:41 AM",
-    },
-  ]);
-  const [isTyping, setIsTyping] = useState(false);
 
   const phoneScrollRef = useRef<HTMLDivElement>(null);
   const interactionTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -182,42 +140,6 @@ export function InteractiveAppSection() {
     return () => cancelAnimationFrame(animId);
   }, [isAutoScrolling, isInteracting]);
 
-  // Handle asking concierge question
-  const handleAskQuestion = (qa: typeof PRESET_QUESTIONS[0]) => {
-    playSpaChime("soft");
-    const now = new Date();
-    const timeStr = `${now.getHours() % 12 || 12}:${now.getMinutes().toString().padStart(2, "0")} ${
-      now.getHours() >= 12 ? "PM" : "AM"
-    }`;
-
-    setChatMessages((prev) => [
-      ...prev,
-      {
-        id: `guest-${Date.now()}`,
-        sender: "guest",
-        text: qa.question,
-        time: timeStr,
-      },
-    ]);
-
-    setIsTyping(true);
-
-    setTimeout(() => {
-      setIsTyping(false);
-      playSpaChime("soft");
-      setChatMessages((prev) => [
-        ...prev,
-        {
-          id: `bot-${Date.now()}`,
-          sender: "concierge",
-          text: qa.reply,
-          badge: qa.badge,
-          time: timeStr,
-        },
-      ]);
-    }, 650);
-  };
-
   // Filtered services for the phone screen menu
   const filteredServices =
     categoryFilter === "All"
@@ -228,9 +150,10 @@ export function InteractiveAppSection() {
 
   return (
     <section
-      id="experience"
+      id="about"
       className="spa-experience-section py-20 sm:py-28 lg:py-32 relative overflow-hidden bg-[#f8f6f1] text-[#193826]"
     >
+      <span id="experience" className="absolute top-0 left-0 pointer-events-none" aria-hidden="true" />
       {/* Subtle organic radial dots backdrop */}
       <div
         className="absolute inset-0 pointer-events-none opacity-35"
@@ -613,87 +536,6 @@ export function InteractiveAppSection() {
                             </div>
                           );
                         })}
-                      </div>
-                    </div>
-
-                    {/* ── 4. CONCIERGE CHAT & INSTANT GUIDANCE ── */}
-                    <div className="bg-white rounded-2xl p-2.5 border border-[#193826]/12 shadow-xs space-y-2">
-                      <div className="flex items-center justify-between border-b border-stone-100 pb-1.5">
-                        <div className="flex items-center gap-1.5">
-                          <div className="relative">
-                            <div className="w-6 h-6 rounded-full bg-[#193826] text-white font-bold text-[8.5px] flex items-center justify-center border border-white shadow-2xs">
-                              EV
-                            </div>
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 border border-white absolute -bottom-0.5 -right-0.5" />
-                          </div>
-                          <div>
-                            <h4 className="text-[9.5px] font-extrabold text-[#193826] leading-tight">
-                              Elena Vance
-                            </h4>
-                            <p className="text-[7px] text-stone-500 leading-none">
-                              Master Spa Concierge • Online
-                            </p>
-                          </div>
-                        </div>
-
-                        <span className="text-[7px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-full">
-                          Active Now
-                        </span>
-                      </div>
-
-                      {/* Chat Messages */}
-                      <div className="space-y-1.5 py-1">
-                        {chatMessages.map((msg) => (
-                          <div
-                            key={msg.id}
-                            className={`flex flex-col ${msg.sender === "guest" ? "items-end" : "items-start"}`}
-                          >
-                            <div
-                              className={`max-w-[88%] rounded-xl px-2.5 py-1.5 text-[8.5px] leading-relaxed shadow-2xs ${
-                                msg.sender === "guest"
-                                  ? "bg-[#193826] text-white rounded-br-none"
-                                  : "bg-[#edf0e8] text-[#193826] rounded-bl-none border border-[#193826]/10"
-                              }`}
-                            >
-                              <p>{msg.text}</p>
-                              {msg.badge && (
-                                <div className="mt-1 pt-1 border-t border-[#193826]/15 flex items-center gap-1 text-[7.5px] font-bold text-[#193826]">
-                                  <Sparkles size={8} />
-                                  <span>{msg.badge}</span>
-                                </div>
-                              )}
-                            </div>
-                            <span className="text-[6.5px] text-stone-400 mt-0.5 px-1">{msg.time}</span>
-                          </div>
-                        ))}
-
-                        {isTyping && (
-                          <div className="flex items-center gap-1 bg-[#edf0e8] text-[#193826] px-2.5 py-1.5 rounded-xl rounded-bl-none w-fit">
-                            <span className="w-1.5 h-1.5 bg-[#193826] rounded-full animate-bounce" />
-                            <span className="w-1.5 h-1.5 bg-[#193826] rounded-full animate-bounce [animation-delay:0.15s]" />
-                            <span className="w-1.5 h-1.5 bg-[#193826] rounded-full animate-bounce [animation-delay:0.3s]" />
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Quick Tappable Questions */}
-                      <div className="space-y-1 pt-1 border-t border-stone-100">
-                        <span className="text-[7px] font-bold text-stone-400 uppercase tracking-wider block">
-                          Tap to ask concierge:
-                        </span>
-                        <div className="space-y-1">
-                          {PRESET_QUESTIONS.map((qa) => (
-                            <button
-                              key={qa.id}
-                              type="button"
-                              onClick={() => handleAskQuestion(qa)}
-                              className="w-full text-left bg-stone-50 hover:bg-[#edf0e8] text-[#193826] p-1.5 rounded-lg border border-stone-200/80 text-[7.5px] leading-snug transition-colors flex items-center justify-between group cursor-pointer"
-                            >
-                              <span className="truncate pr-1 font-medium">{qa.question}</span>
-                              <Send size={8} className="text-stone-400 group-hover:text-[#193826] shrink-0" />
-                            </button>
-                          ))}
-                        </div>
                       </div>
                     </div>
 

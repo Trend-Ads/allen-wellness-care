@@ -138,6 +138,11 @@
 .working-hours-row:first-child{border-bottom:1px solid rgba(52,61,50,0.1)}
 .working-hours-row .day-name{color:#586150}
 .working-hours-row .day-time{color:#1a1e18;font-weight:600}
+.contact-direct-list{margin-top:24px;display:flex;flex-direction:column;gap:12px;max-width:380px}
+.contact-direct-item{display:flex;align-items:center;gap:12px;font-size:14.5px;color:#2b3329;font-weight:500}
+.contact-direct-item svg{color:#505947;flex-shrink:0}
+.contact-direct-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.contact-direct-item a:hover{text-decoration:underline;text-underline-offset:4px;color:#193826}
 .contact-form-card{background:#ffffff;border-radius:32px;padding:clamp(32px,4vw,56px);box-shadow:0 20px 48px -12px rgba(30,38,28,0.08)}
 .contact-form-title{font-family:"DM Sans",-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(30px,3.2vw,42px);font-weight:700;color:#1a1e18;letter-spacing:-.03em;margin:0 0 16px 0}
 .contact-form-divider{height:1px;background:rgba(52,61,50,0.12);margin-bottom:32px}
