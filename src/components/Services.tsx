@@ -4,72 +4,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
-const services = [
-  {
-    id: "massage",
-    title: "Massage Therapy",
-    image: "/retreat/massage.webp",
-    alt: "Relaxing massage therapy session with gentle pressure and linen",
-    description: "Relax your body and release built-up stress with soothing, therapeutic techniques promote deep relaxation.",
-    icon: (
-      <svg className="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M24 10c-5.5 0-10 4.2-10 9.8 0 3.2 1.5 6 3.8 7.8.8.6 1.4 1.5 1.5 2.5l.7 5.9h8l.7-5.9c.1-1 .7-1.9 1.5-2.5 2.3-1.8 3.8-4.6 3.8-7.8 0-5.6-4.5-9.8-10-9.8z"/>
-        <path d="M19 7.5c1.5-2.2 4.5-3.5 7.5-3 2.5.4 4.5 2 5.5 4.5"/>
-        <path d="M14 15c-2.5-.5-5-2-5.5-4.5"/>
-        <path d="M34 15c2.5-.5 5-2 5.5-4.5"/>
-        <path d="M21 21a3 3 0 0 0 6 0"/>
-      </svg>
-    ),
-  },
-  {
-    id: "facial",
-    title: "Facial Treatments",
-    image: "/retreat/facial.webp",
-    alt: "Revitalizing facial therapy with warm gentle illumination",
-    description: "Nourishing botanicals and revitalizing techniques designed to cleanse, restore, and illuminate your skin.",
-    icon: (
-      <svg className="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M24 8c-7.2 0-12 5.5-12 13s5 15 12 19c7-4 12-11.5 12-19S31.2 8 24 8z"/>
-        <path d="M18 20c1.5-1 3.5-1 5 0"/>
-        <path d="M25 20c1.5-1 3.5-1 5 0"/>
-        <path d="M21 28c1.5 1.2 4.5 1.2 6 0"/>
-        <path d="M24 22v3"/>
-        <circle cx="36" cy="12" r="1.5" fill="currentColor"/>
-        <circle cx="12" cy="14" r="1.5" fill="currentColor"/>
-      </svg>
-    ),
-  },
-  {
-    id: "aroma",
-    title: "Aromatherapy Rituals",
-    image: "/retreat/aroma.webp",
-    alt: "Hand-blended fragrant botanical oils with jasmine on stone",
-    description: "Pure essential oils and unhurried rhythmic touch to calm the nervous system and rebalance senses.",
-    icon: (
-      <svg className="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M24 6c0 0-9 10-9 17a9 9 0 0 0 18 0c0-7-9-17-9-17z"/>
-        <path d="M24 16v10"/>
-        <path d="M21 22a3 3 0 0 0 3-3"/>
-        <path d="M15 37c2.5 3 5.5 4 9 4s6.5-1 9-4"/>
-      </svg>
-    ),
-  },
-  {
-    id: "deep-tissue",
-    title: "Deep Tissue Healing",
-    image: "/retreat/1.webp",
-    alt: "Peaceful teakwood and linen therapy suite for deep recovery",
-    description: "Targeted, intentional pressure addressing chronic tension in deeper muscle layers for lasting ease.",
-    icon: (
-      <svg className="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="24" cy="24" r="14"/>
-        <path d="M24 14v20"/>
-        <path d="M17 19l14 10"/>
-        <path d="M17 29l14-10"/>
-      </svg>
-    ),
-  },
-];
+import { treatments as services } from "./treatment-menu";
 
 // Tripled list for seamless infinite looping
 const extendedServices = [...services, ...services, ...services];
@@ -97,44 +32,51 @@ export function Services() {
     return () => window.removeEventListener("resize", measure);
   }, []);
 
-  // Card sizing based on viewport
-  const cardWidth = containerWidth < 600 ? Math.min(containerWidth * 0.78, 300) : containerWidth < 900 ? 310 : 350;
-  const cardGap = containerWidth < 600 ? 16 : 28;
+  // Card sizing based on viewport (compact 3-card showcase on desktop with generous left/right space)
+  const cardGap = containerWidth < 600 ? 16 : 22;
+  const cardWidth =
+    containerWidth < 600
+      ? Math.min(containerWidth * 0.72, 240)
+      : containerWidth < 760
+      ? 225
+      : Math.min(245, Math.floor((containerWidth - cardGap * 2 - 20) / 3));
   const step = cardWidth + cardGap;
 
   // Next / Prev slide handlers
   const nextSlide = useCallback(() => {
-    setIndex(prev => prev + 1);
+    setIndex(prev => Math.min(prev + 1, services.length * 2));
   }, []);
 
   const prevSlide = useCallback(() => {
-    setIndex(prev => prev - 1);
+    setIndex(prev => Math.max(prev - 1, services.length - 1));
   }, []);
 
   // Auto-play sliding interval ("moving too")
   useEffect(() => {
     if (isPaused || isDragging) return;
     const interval = setInterval(() => {
-      nextSlide();
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) nextSlide();
     }, 3600);
     return () => clearInterval(interval);
   }, [isPaused, isDragging, nextSlide]);
 
   // Seamless wrap-around after transition
   useEffect(() => {
-    const handleTransitionEnd = () => {
-      if (index >= services.length * 2) {
-        setIndex(index - services.length);
-      } else if (index < services.length) {
-        setIndex(index + services.length);
-      }
-    };
-
     const track = trackRef.current;
-    if (track) {
-      track.addEventListener("transitionend", handleTransitionEnd);
-      return () => track.removeEventListener("transitionend", handleTransitionEnd);
-    }
+    if (!track || (index >= services.length && index < services.length * 2)) return;
+
+    const wrap = () => {
+      setIndex(services.length + ((index % services.length) + services.length) % services.length);
+    };
+    const handleTransitionEnd = (event: TransitionEvent) => {
+      if (event.target === track && event.propertyName === "transform") wrap();
+    };
+    const fallback = setTimeout(wrap, 690);
+    track.addEventListener("transitionend", handleTransitionEnd);
+    return () => {
+      clearTimeout(fallback);
+      track.removeEventListener("transitionend", handleTransitionEnd);
+    };
   }, [index]);
 
   // Touch / Pointer Drag Handlers
@@ -175,19 +117,19 @@ export function Services() {
               Our Services
             </div>
             <h2 id="services-heading" className="services-heading">
-              Discover our luxurious spa and wellness services
+              Massage &amp; body care
             </h2>
           </div>
 
           <div className="services-header-right">
             <p className="services-lead">
-              From soothing massages to revitalizing facial treatments, our services are designed to enhance relaxation, promote healthy skin, and improve overall well-being.
+              Choose a gentle massage, firmer pressure, or a scrub followed by an oil massage.
             </p>
-            <a href="#booking" className="services-cta-btn">
+            <a href="tel:+918921846831" className="services-cta-btn">
               <span className="services-cta-arrow">
                 <ArrowUpRight size={17} strokeWidth={2.4} />
               </span>
-              <span>View All Services</span>
+              <span>Call to Book</span>
             </a>
           </div>
         </div>
@@ -231,15 +173,15 @@ export function Services() {
                     src={service.image}
                     alt={service.alt}
                     fill
-                    sizes="(max-width: 768px) 80vw, 380px"
+                    sizes="(max-width: 600px) 72vw, 245px"
                     className="object-cover"
                     priority={i >= services.length - 1 && i <= services.length + 2}
                   />
 
-                  {/* Dark gradient overlay with line-art icon and copy on active card or hover */}
                   <div className={`stadium-overlay ${isActive ? "is-active" : ""}`}>
-                    <div className="stadium-icon">{service.icon}</div>
                     <h3 className="stadium-title">{service.title}</h3>
+                    <p className="stadium-price">{service.price}</p>
+                    <p className="stadium-detail">{service.duration ?? service.detail}</p>
                     <p className="stadium-desc">{service.description}</p>
                   </div>
                 </div>

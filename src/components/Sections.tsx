@@ -1,10 +1,30 @@
 import {ContactDetails} from "./ContactDetails";
-import Image from "next/image";
+import Image, {getImageProps} from "next/image";
 import {ArrowDown,ArrowRight,ArrowUpRight} from "lucide-react";
 import {Brand,LinkButton,links,Photo} from "./ui";
 import {Enquiry} from "./Interactions";
 
-export function Hero(){return <section className="hero" id="home"><div className="hero-photo"><Image src="/retreat/hero.webp" alt="Sunlit stone arches overlooking a quiet pool and tropical greenery" fill priority sizes="100vw" className="object-cover"/></div><div className="hero-inner"><span className="label"><b/> Spa & wellness</span><h1><span><span className="headline-line">Find your space</span></span><span><i className="headline-line">to simply be.</i></span></h1><p className="hero-copy">An invitation to slow down, reconnect, and experience wellness at your own pace.</p><div className="hero-actions"><LinkButton href="#experience" light>Explore Our Experience</LinkButton><a className="text-link" href="#about">Discover Wellness <ArrowRight size={15}/></a></div></div><a className="scroll-note" href="#about"><ArrowDown size={15}/> Scroll to explore</a></section>}
+function HeroBackground() {
+  const common = {
+    alt: "Sunlit stone arches overlooking a quiet pool and tropical greenery",
+    sizes: "100vw",
+    fill: true,
+    loading: "eager" as const,
+    fetchPriority: "high" as const,
+    className: "object-cover",
+  };
+  const {props: mobile} = getImageProps({...common, src: "/retreat/hero-mobile.webp"});
+  const {props: desktop} = getImageProps({...common, src: "/retreat/hero.webp"});
+
+  return (
+    <picture>
+      <source media="(max-width: 700px)" srcSet={mobile.srcSet} sizes={mobile.sizes}/>
+      <img {...desktop} alt={common.alt}/>
+    </picture>
+  );
+}
+
+export function Hero(){return <section className="hero" id="home"><div className="hero-photo"><HeroBackground/></div><div className="hero-inner"><span className="label"><b/> Spa & wellness</span><h1><span><span className="headline-line">Find your space</span></span><span><i className="headline-line">to simply be.</i></span></h1><p className="hero-copy">An invitation to slow down, reconnect, and experience wellness at your own pace.</p><div className="hero-actions"><LinkButton href="#experience" light>Explore Our Experience</LinkButton><a className="text-link" href="#about">Discover Wellness <ArrowRight size={15}/></a></div></div><a className="scroll-note" href="#about"><ArrowDown size={15}/> Scroll to explore</a></section>}
 export function Introduction(){
   return (
     <section id="about" className="about-section section" aria-labelledby="about-heading">
@@ -24,8 +44,8 @@ export function Introduction(){
           <div className="about-floating-card">
             <div className="about-card-photo">
               <Image
-                src="/retreat/facial.webp"
-                alt="Revitalizing facial ritual"
+                src="/retreat/scrub-oil-massage.webp"
+                alt="Body scrub and massage oil"
                 fill
                 sizes="240px"
                 className="object-cover"
@@ -58,7 +78,7 @@ export function Introduction(){
                 <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
                 <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
               </svg>
-              <span>90-Minute Full Body Massage</span>
+              <span>Classic &amp; Deep Tissue Massage</span>
             </div>
             <div className="about-feature-item">
               <svg className="about-asterisk" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
@@ -67,7 +87,7 @@ export function Introduction(){
                 <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
                 <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
               </svg>
-              <span>Hot Stone &amp; Aromatherapy</span>
+              <span>Four-Hand Butterfly &amp; Scrub Treatments</span>
             </div>
           </div>
 

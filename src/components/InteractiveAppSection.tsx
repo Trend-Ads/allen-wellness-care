@@ -4,116 +4,23 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
   Sparkles,
-  Clock,
-  Star,
   Volume2,
   VolumeX,
   ChevronLeft,
   ChevronRight,
   Check,
   CheckCircle2,
-  Calendar,
-  Flame,
-  Droplets,
-  Flower2,
-  ShieldCheck,
-  Compass,
-  MessageSquare,
   ArrowUpRight,
   Send,
   X,
-  Sparkle,
   Leaf,
-  Heart
+  Flower2,
+  Droplets
 } from "lucide-react";
 
-interface ServiceItem {
-  id: string;
-  category: "Massages" | "Facials" | "Aromatherapy" | "Holistic";
-  title: string;
-  price: string;
-  duration: string;
-  rating: string;
-  desc: string;
-  tags: string[];
-  image: string;
-  highlight: string;
-}
+import { treatments as SPA_SERVICES } from "./treatment-menu";
 
-const SPA_SERVICES: ServiceItem[] = [
-  {
-    id: "deep-tissue",
-    category: "Massages",
-    title: "Deep Tissue Muscle Release",
-    price: "$140",
-    duration: "60 / 90 Min",
-    rating: "4.96",
-    desc: "Targeted myofascial manipulation and warm arnica oils to melt away chronic neck, shoulder, and back tension.",
-    tags: ["Arnica Oil", "Trigger Point", "Deep Relief"],
-    image: "/retreat/massage.webp",
-    highlight: "Most Popular",
-  },
-  {
-    id: "botanical-facial",
-    category: "Facials",
-    title: "Luminous Botanical Facial",
-    price: "$115",
-    duration: "50 Min",
-    rating: "4.94",
-    desc: "Double botanical enzyme exfoliation, cold-pressed rosehip hydration, and chilled jade stone lymphatic drainage.",
-    tags: ["Jade Roller", "Hydration", "Natural Glow"],
-    image: "/retreat/facial.webp",
-    highlight: "Guest Favorite",
-  },
-  {
-    id: "ayurvedic-aroma",
-    category: "Aromatherapy",
-    title: "Ayurvedic Aromatherapy Ritual",
-    price: "$130",
-    duration: "75 Min",
-    rating: "4.98",
-    desc: "Warm custom-blended sandalwood and wild vetiver essences paired with slow, rhythmic meridian acupressure.",
-    tags: ["Vetiver & Sandalwood", "Marma Points", "Deep Calm"],
-    image: "/retreat/aroma.webp",
-    highlight: "Pure Relaxation",
-  },
-  {
-    id: "volcanic-hotstone",
-    category: "Massages",
-    title: "Volcanic Basalt Stone Therapy",
-    price: "$160",
-    duration: "90 Min",
-    rating: "4.97",
-    desc: "Polished volcanic basalt stones heated to 125°F glide over muscle lines, dissipating stress and revitalizing circulation.",
-    tags: ["Basalt River Stones", "Heat Therapy", "Warm Cedar"],
-    image: "/retreat/0.webp",
-    highlight: "Signature Luxury",
-  },
-  {
-    id: "herbal-steam",
-    category: "Holistic",
-    title: "Herbal Steam & Mineral Polish",
-    price: "$125",
-    duration: "60 Min",
-    rating: "4.92",
-    desc: "Wild lemongrass sea salt full-body polish followed by a private aromatic eucalyptus mist chamber session.",
-    tags: ["Eucalyptus Mist", "Mineral Salts", "Detox"],
-    image: "/retreat/1.webp",
-    highlight: "Revitalizing",
-  },
-  {
-    id: "sound-bath",
-    category: "Holistic",
-    title: "Sound Bath & Energy Balance",
-    price: "$95",
-    duration: "45 Min",
-    rating: "4.95",
-    desc: "Resonant Tibetan singing bowl frequencies and botanical incense guiding the nervous system into restorative theta waves.",
-    tags: ["Tibetan Bowls", "Chakra Harmony", "Meditation"],
-    image: "/retreat/2.webp",
-    highlight: "Mindful Peace",
-  },
-];
+type ServiceItem = (typeof SPA_SERVICES)[number];
 
 interface ChatMessage {
   id: string;
@@ -125,22 +32,22 @@ interface ChatMessage {
 
 const PRESET_QUESTIONS = [
   {
-    id: "tension",
-    question: "Which ritual is best for stubborn back & shoulder pain?",
-    reply: "We highly recommend our Deep Tissue Muscle Release or Volcanic Basalt Stone Therapy. Both deeply release fascia and improve circulation with therapeutic arnica.",
-    badge: "Recommended: Deep Tissue ($140)",
+    id: "pressure",
+    question: "Which massage uses firmer pressure?",
+    reply: SPA_SERVICES[1].description,
+    badge: SPA_SERVICES[1].price,
   },
   {
-    id: "facials",
-    question: "Are your facial treatments safe for ultra-sensitive skin?",
-    reply: "Absolutely! Our Luminous Botanical Facial uses 100% certified organic cold-pressed rosehip and chamomile serums with zero artificial fragrances or harsh retinoids.",
-    badge: "100% Organic & Hypoallergenic",
+    id: "butterfly",
+    question: "What is a four-hand butterfly massage?",
+    reply: SPA_SERVICES[2].description,
+    badge: SPA_SERVICES[2].price,
   },
   {
-    id: "couples",
-    question: "Can we reserve a private suite for a couple's session?",
-    reply: "Yes, our Garden Sanctuary Suite is designed for two. It includes private rain showers, warm herbal foot soaks, and artisanal botanical tea service.",
-    badge: "Private Suite Available",
+    id: "scrub",
+    question: "How long is the scrub and oil massage?",
+    reply: "The session lasts 1 hour 30 minutes and includes a body scrub followed by an oil massage.",
+    badge: SPA_SERVICES[3].price,
   },
 ];
 
@@ -322,7 +229,7 @@ export function InteractiveAppSection() {
   return (
     <section
       id="experience"
-      className="spa-experience-section py-20 sm:py-28 relative overflow-hidden bg-[#f8f6f1] text-[#193826]"
+      className="spa-experience-section py-20 sm:py-28 lg:py-32 relative overflow-hidden bg-[#f8f6f1] text-[#193826]"
     >
       {/* Subtle organic radial dots backdrop */}
       <div
@@ -330,101 +237,59 @@ export function InteractiveAppSection() {
         style={{
           backgroundImage: "radial-gradient(rgba(25, 56, 38, 0.22) 1.2px, transparent 1.2px)",
           backgroundSize: "24px 24px",
-          maskImage: "radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 90%)",
-          WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 90%)",
+          maskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 90%)",
+          WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 90%)",
         }}
       />
 
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
-        {/* ── Main Signature Container: Deep Forest Green Luxury Card ── */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
+        {/* ── Main Signature Container: Sleek Forest Green Card with Overhanging Phone ── */}
         <div
-          className="rounded-[36px] sm:rounded-[48px] px-6 sm:px-10 lg:px-16 py-12 lg:py-20 relative shadow-[0_28px_70px_-15px_rgba(25,56,38,0.48)] border border-[#ffffff]/15 overflow-hidden text-white"
+          className="rounded-[36px] sm:rounded-[44px] px-6 sm:px-10 lg:px-16 py-12 lg:py-20 flex flex-col lg:flex-row items-center justify-between relative lg:mt-16 lg:mb-16 shadow-[0_24px_60px_-12px_rgba(25,56,38,0.45)] min-h-[450px] text-white"
           style={{
-            background: "linear-gradient(145deg, #193826 0%, #1e4630 45%, #132a1d 100%)",
+            background: "linear-gradient(135deg, #193826 0%, #1d442e 55%, #132a1d 100%)",
           }}
         >
-          {/* Subtle glowing ambient orb in background */}
-          <div
-            className="absolute -top-32 -left-32 w-96 h-96 rounded-full pointer-events-none opacity-30 blur-3xl"
-            style={{ background: "radial-gradient(circle, #3d7a55 0%, transparent 70%)" }}
-          />
-          <div
-            className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full pointer-events-none opacity-25 blur-3xl"
-            style={{ background: "radial-gradient(circle, #aa824c 0%, transparent 70%)" }}
-          />
+          {/* Clipped background glow orbs */}
+          <div className="absolute inset-0 rounded-[36px] sm:rounded-[44px] overflow-hidden pointer-events-none">
+            <div
+              className="absolute -top-28 -left-28 w-80 h-80 rounded-full opacity-30 blur-3xl"
+              style={{ background: "radial-gradient(circle, #3d7a55 0%, transparent 70%)" }}
+            />
+            <div
+              className="absolute -bottom-28 -right-28 w-80 h-80 rounded-full opacity-25 blur-3xl"
+              style={{ background: "radial-gradient(circle, #aa824c 0%, transparent 70%)" }}
+            />
+          </div>
 
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8 relative z-10">
-            {/* ── Left Column: Editorial & Sanctuary Highlights ── */}
-            <div className="w-full lg:w-[32%] text-white z-10 flex flex-col items-start">
-              {/* Pill badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md text-[12px] font-medium text-emerald-200 mb-6">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                Digital Sanctuary & Concierge
-              </div>
+          {/* ── Left Column: Minimal Heading, Short Text & Single CTA ── */}
+          <div className="w-full lg:w-[32%] text-white z-10 mb-10 lg:mb-0">
+            <h2 className="spa-exp-heading text-white">
+              Our Sanctuary
+            </h2>
+            <p className="text-white/90 leading-relaxed text-sm sm:text-base font-normal mb-7 max-w-sm">
+              At Allen Wellness, we blend mindful bodywork, wildcrafted botanical oils, and unhurried holistic rituals to calm your nervous system and restore inner balance.
+            </p>
+            <a href="#booking" className="spa-exp-cta-btn">
+              <span className="spa-exp-cta-arrow">
+                <ArrowUpRight size={17} strokeWidth={2.4} />
+              </span>
+              <span>Book a Ritual</span>
+            </a>
+          </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight leading-[1.12] mb-5 text-white">
-                Explore our holistic spa menu at your fingertips
-              </h2>
-
-              <p className="text-white/85 text-sm sm:text-base leading-relaxed mb-8 max-w-md font-normal">
-                Step inside our interactive mobile concierge. Explore handcrafted organic therapies, tailor aromatherapy essences, and reserve private garden suites with unhurried ease.
-              </p>
-
-              {/* Action buttons */}
-              <div className="flex flex-wrap items-center gap-4 mb-8">
-                <a
-                  href="#booking"
-                  className="inline-flex items-center gap-2.5 bg-[#f8f6f1] text-[#193826] font-bold text-sm px-6 py-3.5 rounded-full shadow-lg hover:bg-white hover:scale-105 transition-all duration-300"
-                >
-                  <span>Book Your Ritual</span>
-                  <ArrowUpRight size={17} />
-                </a>
-
-                <a
-                  href="#services"
-                  className="inline-flex items-center gap-2 bg-transparent hover:bg-white/10 text-white font-semibold text-sm px-5 py-3.5 rounded-full border border-white/30 transition-all duration-200"
-                >
-                  <span>View All Services</span>
-                </a>
-              </div>
-
-              {/* Social Proof & Rating Badge */}
-              <div className="flex items-center gap-3.5 pt-4 border-t border-white/15 w-full">
-                <div className="flex -space-x-2">
-                  <div className="w-9 h-9 rounded-full border-2 border-emerald-900 bg-[#344b3c] flex items-center justify-center text-xs font-bold text-white shadow-sm overflow-hidden">
-                    <Image src="/retreat/massage.webp" alt="Guest" width={36} height={36} className="object-cover" />
-                  </div>
-                  <div className="w-9 h-9 rounded-full border-2 border-emerald-900 bg-[#344b3c] flex items-center justify-center text-xs font-bold text-white shadow-sm overflow-hidden">
-                    <Image src="/retreat/facial.webp" alt="Guest" width={36} height={36} className="object-cover" />
-                  </div>
-                  <div className="w-9 h-9 rounded-full border-2 border-emerald-900 bg-[#344b3c] flex items-center justify-center text-xs font-bold text-white shadow-sm overflow-hidden">
-                    <Image src="/retreat/aroma.webp" alt="Guest" width={36} height={36} className="object-cover" />
-                  </div>
-                </div>
-                <div>
-                  <div className="flex items-center gap-1 text-amber-300">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={13} fill="currentColor" />
-                    ))}
-                    <span className="text-xs font-bold text-white ml-1">4.95 / 5</span>
-                  </div>
-                  <p className="text-[11.5px] text-white/70">Trusted by 1,200+ relaxed guests</p>
-                </div>
-              </div>
-            </div>
-
-            {/* ── Center Column: Interactive Mobile Phone Mockup ── */}
-            <div className="w-full lg:w-[36%] flex justify-center z-20 shrink-0">
-              <div
-                className="w-[316px] xs:w-[328px] sm:w-[340px] h-[648px] min-h-[648px] max-h-[648px] shrink-0 rounded-[50px] p-[9px] shadow-[0_35px_90px_rgba(0,0,0,0.6)] relative flex flex-col select-none overflow-hidden mx-auto transition-transform duration-300 hover:scale-[1.01]"
-                style={{
-                  background: "linear-gradient(135deg, #181d19 0%, #0d120e 100%)",
-                  border: "3.5px solid #36443a",
-                  boxShadow: "0 28px 70px rgba(0,0,0,0.55), inset 0 0 0 1.5px rgba(255,255,255,0.12)",
-                }}
-              >
-                {/* ── Phone Screen Inner Container ── */}
-                <div className="w-full h-full min-h-[624px] max-h-[624px] bg-[#fbfaf7] rounded-[42px] overflow-hidden flex flex-col relative text-[#193826]">
+          {/* ── Center Column: Interactive Mobile Phone Mockup (Overhangs Card on Desktop) ── */}
+          <div className="w-full lg:w-[36%] flex justify-center z-20 my-4 lg:my-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:top-1/2 lg:-translate-y-1/2 shrink-0">
+            <div
+              className="w-[304px] xs:w-[316px] sm:w-[322px] h-[636px] min-h-[636px] max-h-[636px] shrink-0 rounded-[48px] p-[8px] shadow-[0_32px_80px_rgba(0,0,0,0.52)] relative flex flex-col select-none overflow-hidden mx-auto transition-transform duration-300 hover:scale-[1.01]"
+              style={{
+                background: "linear-gradient(135deg, #181d19 0%, #0d120e 100%)",
+                border: "3px solid #36443a",
+                boxShadow: "0 30px 75px rgba(0,0,0,0.5), inset 0 0 0 1.5px rgba(255,255,255,0.12)",
+              }}
+            >
+              {/* ── Phone Screen Inner Container ── */}
+              <div className="w-full h-full min-h-[614px] max-h-[614px] bg-[#fbfaf7] rounded-[40px] overflow-hidden flex flex-col relative text-[#193826]">
                   {/* Status Bar & Dynamic Island */}
                   <div className="h-8 pt-2 px-6 pb-0 flex items-center justify-between text-[11px] font-semibold text-slate-800 z-30 bg-[#fbfaf7] shrink-0 border-b border-black/[0.03]">
                     <span>9:41</span>
@@ -584,17 +449,14 @@ export function InteractiveAppSection() {
                         <div className="relative w-full h-28 rounded-xl overflow-hidden border border-stone-200 shadow-2xs group">
                           <Image
                             src={activeService.image}
-                            alt={activeService.title}
+                            alt={activeService.alt}
                             fill
                             className="object-cover group-hover:scale-105 transition-transform duration-500"
                             sizes="280px"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
                           <div className="absolute top-1.5 left-1.5 bg-[#193826]/85 backdrop-blur-md text-white text-[7.5px] font-bold px-2 py-0.5 rounded-full">
-                            {activeService.highlight}
-                          </div>
-                          <div className="absolute top-1.5 right-1.5 bg-black/60 backdrop-blur-md text-amber-300 text-[8px] font-bold px-1.5 py-0.5 rounded-md flex items-center gap-0.5">
-                            <Star size={9} fill="currentColor" /> {activeService.rating}
+                            {activeService.duration ?? activeService.detail}
                           </div>
                           <div className="absolute bottom-1.5 left-2 right-2 flex items-center justify-between text-white">
                             <span className="text-[11px] font-bold drop-shadow-sm truncate">
@@ -606,21 +468,10 @@ export function InteractiveAppSection() {
                           </div>
                         </div>
 
-                        {/* Description and tags */}
+                        {/* Treatment description */}
                         <p className="text-[8.5px] text-stone-600 leading-snug line-clamp-2">
-                          {activeService.desc}
+                          {activeService.description}
                         </p>
-
-                        <div className="flex flex-wrap gap-1">
-                          {activeService.tags.map((t) => (
-                            <span
-                              key={t}
-                              className="text-[7px] bg-[#edf0e8] text-[#193826] px-1.5 py-0.5 rounded font-medium border border-[#193826]/10"
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </div>
 
                         {/* Interactive Reserve action & arrows */}
                         <div className="flex items-center justify-between pt-1 border-t border-stone-100">
@@ -665,22 +516,6 @@ export function InteractiveAppSection() {
                       </div>
                     </div>
 
-                    {/* ── 2. QUICK SANCTUARY HIGHLIGHT METRICS ── */}
-                    <div className="grid grid-cols-3 gap-1.5">
-                      <div className="bg-white p-2 rounded-xl border border-stone-200/80 shadow-2xs text-center">
-                        <span className="text-[11px] font-black text-[#193826] block">100%</span>
-                        <span className="text-[7.5px] font-semibold text-stone-500 uppercase">Organic Oils</span>
-                      </div>
-                      <div className="bg-white p-2 rounded-xl border border-stone-200/80 shadow-2xs text-center">
-                        <span className="text-[11px] font-black text-amber-600 block">4.95 ★</span>
-                        <span className="text-[7.5px] font-semibold text-stone-500 uppercase">850+ Reviews</span>
-                      </div>
-                      <div className="bg-white p-2 rounded-xl border border-stone-200/80 shadow-2xs text-center">
-                        <span className="text-[11px] font-black text-emerald-700 block">25+ Yrs</span>
-                        <span className="text-[7.5px] font-semibold text-stone-500 uppercase">Master Healers</span>
-                      </div>
-                    </div>
-
                     {/* ── 3. INTERACTIVE CATEGORY FILTER PILLS ── */}
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between px-0.5">
@@ -693,7 +528,7 @@ export function InteractiveAppSection() {
                       </div>
 
                       <div className="flex gap-1 overflow-x-auto pb-0.5 [&::-webkit-scrollbar]:hidden">
-                        {(["All", "Massages", "Facials", "Aromatherapy", "Holistic"] as const).map((cat) => (
+                        {(["All", "Massage", "Body Care"] as const).map((cat) => (
                           <button
                             key={cat}
                             type="button"
@@ -751,7 +586,7 @@ export function InteractiveAppSection() {
                                       {serv.title}
                                     </h4>
                                     <p className="text-[7.5px] text-stone-500 truncate">
-                                      {serv.category} • {serv.duration}
+                                      {serv.duration ?? serv.detail}
                                     </p>
                                   </div>
                                 </div>
@@ -866,11 +701,11 @@ export function InteractiveAppSection() {
                     <div className="bg-gradient-to-br from-[#193826] to-[#12281b] rounded-2xl p-3 text-white text-center space-y-1.5 shadow-md">
                       <h4 className="text-[10px] font-bold text-white">Experience Timeless Calm</h4>
                       <p className="text-[7.5px] text-white/80 leading-relaxed max-w-[210px] mx-auto">
-                        Reserve your private garden suite and disconnect from the hectic world.
+                        Choose a massage or body care treatment for your visit.
                       </p>
                       <a
                         href="#booking"
-                        className="inline-block w-full bg-[#f8f6f1] hover:bg-white text-[#193826] font-bold text-[8.5px] py-1.5 rounded-lg shadow-sm transition-all cursor-pointer"
+                        className="spa-phone-light-cta inline-block w-full font-bold text-[8.5px] py-1.5 rounded-lg shadow-sm transition-all cursor-pointer"
                       >
                         Reserve via Sanctuary Desk →
                       </a>
@@ -904,7 +739,7 @@ export function InteractiveAppSection() {
                                 {bookingService.title}
                               </h4>
                               <p className="text-[8px] text-stone-500">
-                                {bookingService.duration} • {bookingService.price} • Garden Suite
+                                {[bookingService.price, bookingService.duration].filter(Boolean).join(" · ")}
                               </p>
                             </div>
 
@@ -959,7 +794,7 @@ export function InteractiveAppSection() {
                             <a
                               href="#booking"
                               onClick={() => setBookingService(null)}
-                              className="block w-full bg-[#193826] text-white font-bold text-[9px] py-1.5 rounded-lg shadow-xs cursor-pointer"
+                              className="spa-phone-dark-cta block w-full font-bold text-[9px] py-1.5 rounded-lg shadow-xs cursor-pointer"
                             >
                               Complete Details on Page →
                             </a>
@@ -968,56 +803,46 @@ export function InteractiveAppSection() {
                       </div>
                     </div>
                   )}
-                </div>
               </div>
             </div>
+          </div>
 
-            {/* ── Right Column: Key Spa Offerings & Value Props ── */}
-            <div className="w-full lg:w-[32%] text-white z-10 flex flex-col gap-6 lg:pl-6">
-              {/* Feature Card 1 */}
-              <div className="p-5 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:bg-white/[0.12] transition-all duration-300">
-                <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center mb-3 text-emerald-200 border border-white/20">
-                  <Leaf size={22} />
-                </div>
-                <h3 className="font-bold text-lg text-white mb-1.5">
-                  100% Pure Organic Botanicals
-                </h3>
-                <p className="text-white/80 text-xs sm:text-sm leading-relaxed">
-                  Wildcrafted plant essences, cold-pressed therapeutic oils, and pure hydrosols harvested sustainably with zero artificial synthetics.
-                </p>
+          {/* ── Right Column: Minimal Icon + 2-Line Highlights (Matches Reference Look) ── */}
+          <div className="w-full lg:w-[32%] text-white z-10 flex flex-row justify-center lg:flex-col items-center lg:items-start gap-6 sm:gap-8 lg:gap-10 lg:pl-8 mt-8 lg:mt-0">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center shrink-0 border border-white/25 shadow-sm hover:scale-105 transition-transform" title="Pure organic botanical oils">
+                <Leaf className="w-5 h-5 text-emerald-200" />
               </div>
+              <h3 className="hidden lg:block spa-exp-right-title text-white">
+                Pure organic botanical <br />
+                oils &amp; remedies
+              </h3>
+            </div>
 
-              {/* Feature Card 2 */}
-              <div className="p-5 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:bg-white/[0.12] transition-all duration-300">
-                <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center mb-3 text-amber-200 border border-white/20">
-                  <Flower2 size={22} />
-                </div>
-                <h3 className="font-bold text-lg text-white mb-1.5">
-                  Licensed Master Practitioners
-                </h3>
-                <p className="text-white/80 text-xs sm:text-sm leading-relaxed">
-                  Over 25 years of ancestral eastern massage, deep fascial bodywork, and ayurvedic healing customized to your body&apos;s natural rhythm.
-                </p>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center shrink-0 border border-white/25 shadow-sm hover:scale-105 transition-transform" title="Holistic bodywork & eastern healing">
+                <Flower2 className="w-5 h-5 text-amber-200" />
               </div>
+              <h3 className="hidden lg:block spa-exp-right-title text-white">
+                Holistic bodywork &amp; <br />
+                eastern healing
+              </h3>
+            </div>
 
-              {/* Feature Card 3 */}
-              <div className="p-5 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:bg-white/[0.12] transition-all duration-300">
-                <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center mb-3 text-sky-200 border border-white/20">
-                  <Droplets size={22} />
-                </div>
-                <h3 className="font-bold text-lg text-white mb-1.5">
-                  Private Garden Treatment Suites
-                </h3>
-                <p className="text-white/80 text-xs sm:text-sm leading-relaxed">
-                  Acoustically isolated pavilions surrounded by tropical greenery, soft natural sunlight, and private eucalyptus steam showers.
-                </p>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center shrink-0 border border-white/25 shadow-sm hover:scale-105 transition-transform" title="Serene garden suites & rituals">
+                <Droplets className="w-5 h-5 text-sky-200" />
               </div>
+              <h3 className="hidden lg:block spa-exp-right-title text-white">
+                Serene garden suites <br />
+                &amp; bespoke rituals
+              </h3>
             </div>
           </div>
         </div>
 
         {/* ── Partner / Press Mentions Animated Flowing Ribbon ── */}
-        <div className="mt-16 lg:mt-24 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] py-2">
+        <div className="mt-20 lg:mt-36 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] py-2">
           <p className="text-center text-xs font-semibold tracking-[0.2em] text-[#193826]/60 uppercase mb-6">
             Celebrated in Leading Luxury &amp; Wellness Publications
           </p>
