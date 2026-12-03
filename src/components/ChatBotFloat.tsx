@@ -95,7 +95,7 @@ const FIXED_QAS: QuickQA[] = [
     id: "hours",
     question: "എപ്പോഴൊക്കെയാണ് തുറന്നിരിക്കുക?",
     answer:
-      "തിങ്കൾ മുതൽ ഞായർ വരെ (എല്ലാ ദിവസവും തുറന്നിരിക്കും)\nസമയം: രാവിലെ 10:00 AM – വൈകിട്ട് 6:00 PM",
+      "തിങ്കൾ മുതൽ ഞായർ വരെ (എല്ലാ ദിവസവും തുറന്നിരിക്കും)\nസമയം: രാവിലെ 10:00 AM – രാത്രി 8:00 PM",
     keywords: [
       "എപ്പോൾ",
       "സമയം",
@@ -152,7 +152,7 @@ const FIXED_QAS: QuickQA[] = [
 const INITIAL_MESSAGE: ChatMessage = {
   id: "welcome",
   sender: "bot",
-  text: "നമസ്കാരം! ഞാൻ ഋതു. Allen Wellness Care-ലേക്ക് സ്വാഗതം. താഴെയുള്ള ചോദ്യങ്ങളിൽ ഒന്ന് തിരഞ്ഞെടുക്കൂ:",
+  text: "നമസ്കാരം! ഞാൻ Rithu. Allen Wellness Care-ലേക്ക് സ്വാഗതം. താഴെയുള്ള ചോദ്യങ്ങളിൽ ഒന്ന് തിരഞ്ഞെടുക്കൂ:",
 };
 
 export function ChatBotFloat() {
@@ -247,7 +247,7 @@ export function ChatBotFloat() {
               </div>
               <div className="min-w-0">
                 <div className="text-sm font-bold leading-tight truncate">
-                  ഋതു (Rithu)
+                  Rithu
                 </div>
                 <div className="text-[11px] text-white/80 flex items-center gap-1.5 mt-0.5">
                   <span className="w-2 h-2 rounded-full bg-[#25D366] inline-block shrink-0" />
@@ -358,7 +358,7 @@ export function ChatBotFloat() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="ഋതുവിനോട് ചോദിക്കൂ..."
+              placeholder="Rithu-നോട് ചോദിക്കൂ..."
               aria-label="Ask Rithu a question"
               className="flex-1 text-[13px] px-3 py-2 rounded-full bg-[#f8f6f1] border border-[#343d32]/15 text-[#1a1e18] placeholder:text-[#7c8376] focus:outline-none focus:border-[#193826]"
             />

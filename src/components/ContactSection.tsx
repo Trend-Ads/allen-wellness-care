@@ -60,7 +60,7 @@ export function ContactBooking() {
               <div className="working-hours-body">
                 <div className="working-hours-row">
                   <span className="day-name">Monday - Sunday</span>
-                  <span className="day-time">10:00 AM - 6:00 PM</span>
+                  <span className="day-time">10:00 AM - 8:00 PM</span>
                 </div>
               </div>
             </div>

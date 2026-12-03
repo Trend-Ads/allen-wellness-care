@@ -448,7 +448,7 @@ export function BlogDetailClient({
                   Ready to unwind in person?
                 </h2>
                 <p className="blog-detail-sidebar-cta-copy">
-                  Open Monday – Sunday, 10:00 AM – 6:00 PM at Swaraj Round, near MG Road.
+                  Open Monday – Sunday, 10:00 AM – 8:00 PM at Swaraj Round, near MG Road.
                 </p>
                 <a href="tel:+918921846831" className="spa-exp-cta-btn w-full justify-center">
                   <span className="spa-exp-cta-arrow">

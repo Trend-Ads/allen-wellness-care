@@ -25,7 +25,7 @@ export function LocationMap() {
             </h2>
             <p className="mt-3 text-[15px] text-[#555b4e] flex items-center gap-2 !max-w-none">
               <MapPin size={16} className="text-[#193826] shrink-0" aria-hidden="true" />
-              <span>Swaraj Round, near MG Road · Monday – Sunday, 10:00 AM – 6:00 PM</span>
+              <span>Swaraj Round, near MG Road · Monday – Sunday, 10:00 AM – 8:00 PM</span>
             </p>
           </div>
 

@@ -567,7 +567,7 @@ export const blogs: BlogPost[] = [
       {
         question: "Are you open on Sundays for massage bookings?",
         answer:
-          "Yes! Allen Wellness Care is open Monday through Sunday from 10:00 AM to 6:00 PM. Call +91 89218 46831 anytime to reserve your preferred slot.",
+          "Yes! Allen Wellness Care is open Monday through Sunday from 10:00 AM to 8:00 PM. Call +91 89218 46831 anytime to reserve your preferred slot.",
       },
     ],
     recommendedTreatmentIds: ["deep-tissue", "butterfly-massage"],
