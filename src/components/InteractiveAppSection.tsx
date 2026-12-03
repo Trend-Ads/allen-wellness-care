@@ -10,6 +10,7 @@ import {
   Check,
   CheckCircle2,
   ArrowUpRight,
+  Phone,
   X,
   Leaf,
   Flower2,
@@ -193,11 +194,11 @@ export function InteractiveAppSection() {
             <p className="text-white/90 leading-relaxed text-sm sm:text-base font-normal mb-7 max-w-sm">
               At Allen Wellness, we blend mindful bodywork, wildcrafted botanical oils, and unhurried holistic rituals to calm your nervous system and restore inner balance.
             </p>
-            <a href="#booking" className="spa-exp-cta-btn">
+            <a href="tel:+918921846831" className="spa-exp-cta-btn">
               <span className="spa-exp-cta-arrow">
-                <ArrowUpRight size={17} strokeWidth={2.4} />
+                <Phone size={16} strokeWidth={2.3} />
               </span>
-              <span>Book a Ritual</span>
+              <span>Call to Book · +91 89218 46831</span>
             </a>
           </div>
 
@@ -546,10 +547,10 @@ export function InteractiveAppSection() {
                         Choose a massage or body care treatment for your visit.
                       </p>
                       <a
-                        href="#booking"
+                        href="tel:+918921846831"
                         className="spa-phone-light-cta inline-block w-full font-bold text-[8.5px] py-1.5 rounded-lg shadow-sm transition-all cursor-pointer"
                       >
-                        Reserve via Sanctuary Desk →
+                        Call to Book · +91 89218 46831
                       </a>
                     </div>
                   </div>
@@ -634,11 +635,11 @@ export function InteractiveAppSection() {
                               Reserved for {selectedTimeSlot}. Our concierge will welcome you with complimentary herbal tea.
                             </p>
                             <a
-                              href="#booking"
+                              href="tel:+918921846831"
                               onClick={() => setBookingService(null)}
                               className="spa-phone-dark-cta block w-full font-bold text-[9px] py-1.5 rounded-lg shadow-xs cursor-pointer"
                             >
-                              Complete Details on Page →
+                              Call to Book · +91 89218 46831
                             </a>
                           </div>
                         )}

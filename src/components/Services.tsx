@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { Phone } from "lucide-react";
 
 import { treatments as services } from "./treatment-menu";
 
@@ -127,9 +127,9 @@ export function Services() {
             </p>
             <a href="tel:+918921846831" className="services-cta-btn">
               <span className="services-cta-arrow">
-                <ArrowUpRight size={17} strokeWidth={2.4} />
+                <Phone size={16} strokeWidth={2.3} />
               </span>
-              <span>Call to Book</span>
+              <span>Call to Book · +91 89218 46831</span>
             </a>
           </div>
         </div>
