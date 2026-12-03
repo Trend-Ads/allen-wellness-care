@@ -1,29 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-
-const blogs = [
-  {
-    id: 1,
-    title: "5 Benefits of Regular Spa Treatment for Your Health",
-    image: "/retreat/massage.webp",
-    alt: "Guest receiving a soothing therapeutic spa massage session",
-    href: "#booking",
-  },
-  {
-    id: 2,
-    title: "How Aromatherapy Helps Reduce Stress and Anxiety",
-    image: "/retreat/aroma.webp",
-    alt: "Relaxation with pure botanical essential oils and gentle touch",
-    href: "#booking",
-  },
-  {
-    id: 3,
-    title: "Top Skincare Treatments for Healthy and Glowing Skin",
-    image: "/retreat/facial.webp",
-    alt: "Illuminating facial treatment and skin rejuvenation ritual",
-    href: "#booking",
-  },
-];
+import { blogs } from "@/data/blogs";
 
 export function BlogSection() {
   return (
@@ -58,7 +36,7 @@ export function BlogSection() {
         <div className="blogs-grid">
           {blogs.map(blog => (
             <article key={blog.id} className="blog-card reveal">
-              <div className="blog-photo-wrap">
+              <Link href={`/blogs/${blog.slug}`} className="blog-photo-wrap" aria-label={blog.title}>
                 <Image
                   src={blog.image}
                   alt={blog.alt}
@@ -66,18 +44,24 @@ export function BlogSection() {
                   sizes="(max-width: 768px) 90vw, 30vw"
                   className="object-cover"
                 />
-              </div>
+              </Link>
 
-              <h3 className="blog-title">{blog.title}</h3>
+              <Link href={`/blogs/${blog.slug}`}>
+                <h3 className="blog-title">{blog.title}</h3>
+              </Link>
 
               <div className="blog-divider" />
 
-              <a href={blog.href} className="blog-read-more" aria-label={`Read more: ${blog.title}`}>
+              <Link
+                href={`/blogs/${blog.slug}`}
+                className="blog-read-more"
+                aria-label={`Read more: ${blog.title}`}
+              >
                 <span>Read More</span>
                 <span className="blog-read-circle">
                   <ArrowUpRight size={14} strokeWidth={2.4} />
                 </span>
-              </a>
+              </Link>
             </article>
           ))}
         </div>

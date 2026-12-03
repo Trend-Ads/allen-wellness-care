@@ -121,8 +121,8 @@ export function FAQ() {
 
             <div className="faq-photo-wrap">
               <Image
-                src="/retreat/facial.webp"
-                alt="Spa guest relaxing with therapeutic facial and head massage"
+                src="/retreat/blog-massage.jpg"
+                alt="Female spa therapist gently massaging a relaxed male guest's shoulders and upper back"
                 fill
                 sizes="(max-width: 768px) 90vw, 44vw"
                 className="object-cover"
