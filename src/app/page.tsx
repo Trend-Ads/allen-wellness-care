@@ -6,6 +6,7 @@ import {KeyHighlights} from "@/components/Highlights";
 import {Testimonials} from "@/components/Testimonials";
 import {FAQ} from "@/components/FAQ";
 import {BlogSection} from "@/components/BlogSection";
+import {LocationMap} from "@/components/LocationMap";
 import {ContactBooking} from "@/components/ContactSection";
 
 export default function Home(){
@@ -21,6 +22,7 @@ export default function Home(){
         <Testimonials/>
         <FAQ/>
         <BlogSection/>
+        <LocationMap/>
         <ContactBooking/>
       </main>
       <Footer/>
