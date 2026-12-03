@@ -79,9 +79,11 @@ export function ContactBooking() {
                 <Mail size={16} strokeWidth={2.1} aria-hidden="true" />
                 <a href="mailto:allenwellnesscare@gmail.com">allenwellnesscare@gmail.com</a>
               </div>
-              <div className="contact-direct-item">
-                <MapPin size={16} strokeWidth={2.1} aria-hidden="true" />
-                <span>Swaraj Round, near MG Road</span>
+              <div className="contact-direct-item !items-start">
+                <MapPin size={16} strokeWidth={2.1} className="mt-1" aria-hidden="true" />
+                <span>
+                  Allen Wellness Care, Second Floor, Marva Arcade Building, Machingal Line, near Rajadhani Hotel, MG Road, Thrissur
+                </span>
               </div>
             </div>
           </div>

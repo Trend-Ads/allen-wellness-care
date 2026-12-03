@@ -213,7 +213,7 @@
 .testimonial-flow-name{display:block;font-size:14.5px;font-weight:700;color:#193826;line-height:1.25}
 @media(max-width:900px){.testimonials-header{flex-direction:column;align-items:flex-start}}
 
-.contact-details{display:grid;gap:8px;margin-top:16px;font-style:normal;font-size:15px;overflow-wrap:anywhere}.contact-details a{width:fit-content;text-decoration:underline;text-underline-offset:4px}.focused-services{display:flex;flex-wrap:wrap;gap:16px 8%;border-top:1px solid #bcbeb1;margin-top:36px;padding-top:20px;font:clamp(24px,3vw,44px) var(--serif)}
+.contact-details{display:grid;gap:8px;margin-top:16px;font-style:normal;font-size:15px;overflow-wrap:anywhere}.contact-details a{width:fit-content;text-decoration:underline;text-underline-offset:4px}.contact-address{max-width:32ch;line-height:1.55;color:#d6d4cb;font-size:14px}.focused-services{display:flex;flex-wrap:wrap;gap:16px 8%;border-top:1px solid #bcbeb1;margin-top:36px;padding-top:20px;font:clamp(24px,3vw,44px) var(--serif)}
 
 @keyframes marqueeFlow{0%{transform:translateX(0)}100%{transform:translateX(-33.333%)}}
 .animate-press-flow{display:flex;width:max-content;animation:marqueeFlow 24s linear infinite}

@@ -23,9 +23,11 @@ export function LocationMap() {
             >
               Visit our sanctuary
             </h2>
-            <p className="mt-3 text-[15px] text-[#555b4e] flex items-center gap-2 !max-w-none">
-              <MapPin size={16} className="text-[#193826] shrink-0" aria-hidden="true" />
-              <span>Swaraj Round, near MG Road · Monday – Sunday, 10:00 AM – 8:00 PM</span>
+            <p className="mt-3 text-[15px] text-[#555b4e] flex items-start gap-2 !max-w-none">
+              <MapPin size={16} className="text-[#193826] shrink-0 mt-1" aria-hidden="true" />
+              <span>
+                Allen Wellness Care, Second Floor, Marva Arcade Building, Machingal Line, near Rajadhani Hotel, MG Road, Thrissur · Monday – Sunday, 10:00 AM – 8:00 PM
+              </span>
             </p>
           </div>
 
