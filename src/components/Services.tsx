@@ -170,8 +170,8 @@ export function Services() {
                   }}
                 >
                   <Image
-                    src={service.image}
-                    alt={service.alt}
+                    src={service.carouselPhoto.src}
+                    alt={service.carouselPhoto.alt}
                     fill
                     sizes="(max-width: 600px) 72vw, 245px"
                     className="object-cover"
