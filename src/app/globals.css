@@ -135,7 +135,7 @@
 .working-hours-header{background:#505947;color:#ffffff;padding:16px 24px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px}
 .working-hours-body{background:#ffffff}
 .working-hours-row{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;font-size:14.5px}
-.working-hours-row:first-child{border-bottom:1px solid rgba(52,61,50,0.1)}
+.working-hours-row:not(:last-child){border-bottom:1px solid rgba(52,61,50,0.1)}
 .working-hours-row .day-name{color:#586150}
 .working-hours-row .day-time{color:#1a1e18;font-weight:600}
 .contact-direct-list{margin-top:24px;display:flex;flex-direction:column;gap:12px;max-width:380px}
