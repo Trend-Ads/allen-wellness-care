@@ -726,7 +726,7 @@ export function BlogDetailClient({
                         />
                       </div>
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-base font-bold text-[#1a1e18]">{item.title}</h3>
+                        <h3 className="text-base font-bold text-[#1a1e18]"><a href={`/services/${item.slug}`}>{item.title}</a></h3>
                         <span className="text-sm font-bold text-[#193826] bg-[#edf0e8] px-2.5 py-0.5 rounded-full">
                           {item.price}
                         </span>

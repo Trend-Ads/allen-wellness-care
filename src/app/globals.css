@@ -313,3 +313,11 @@
 @media(max-width:700px){.whatsapp-float,.chatbot-float{right:16px;width:50px;height:50px}.whatsapp-float{bottom:18px}.chatbot-float{bottom:80px}.whatsapp-tooltip,.chatbot-tooltip{display:none}.chatbot-badge-pill{right:58px;font-size:11px;padding:5px 10px}}
 
 
+
+.visit-page { max-width: 840px; margin: auto; padding: 130px 24px 80px; }
+.visit-page h1 { font-size: clamp(42px, 6vw, 76px); }
+.visit-page h2 { margin: 36px 0 12px; font-size: clamp(28px, 4vw, 42px); }
+.visit-page p { max-width: 65ch; margin-bottom: 14px; }
+.visit-page a { text-decoration: underline; text-underline-offset: 4px; }
+.visit-page ul { display: grid; gap: 8px; }
+.visit-photo { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 16px; margin: 24px 0; }

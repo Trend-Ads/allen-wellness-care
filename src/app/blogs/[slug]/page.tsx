@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/data/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blogs, getBlogBySlug } from "@/data/blogs";
@@ -21,10 +22,7 @@ export async function generateMetadata({
   if (!post) {
     return { title: "Article Not Found | Allen Wellness Care" };
   }
-  return {
-    title: `${post.title} | Allen Wellness Care`,
-    description: post.excerpt,
-  };
+  return pageMetadata(`${post.title} | Allen Wellness Care`, post.excerpt, `/blogs/${slug}`, post.image);
 }
 
 export default async function BlogDetailPage({

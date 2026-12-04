@@ -21,7 +21,7 @@ export function LocationMap() {
               id="location-heading"
               className="!font-['DM_Sans',sans-serif] !text-[clamp(30px,3.8vw,48px)] !font-bold !leading-[1.1] !tracking-[-0.035em] text-[#1a1e18] m-0"
             >
-              Visit our sanctuary
+              Visit our spa on MG Road, Thrissur
             </h2>
             <p className="mt-3 text-[15px] text-[#555b4e] flex items-start gap-2 !max-w-none">
               <MapPin size={16} className="text-[#193826] shrink-0 mt-1" aria-hidden="true" />
@@ -29,6 +29,7 @@ export function LocationMap() {
                 Allen Wellness Care, Second Floor, Marva Arcade Building, Machingal Line, near Rajadhani Hotel, MG Road, Thrissur · Monday – Sunday, 10:00 AM – 8:00 PM
               </span>
             </p>
+            <a className="underline" href="/locations/thrissur">Directions and visitor information</a>
           </div>
 
           <a href="tel:+918921846831" className="services-cta-btn shrink-0 w-fit">

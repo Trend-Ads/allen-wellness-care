@@ -175,11 +175,10 @@ export function Services() {
                     fill
                     sizes="(max-width: 600px) 72vw, 245px"
                     className="object-cover"
-                    priority={i >= services.length - 1 && i <= services.length + 2}
                   />
 
                   <div className={`stadium-overlay ${isActive ? "is-active" : ""}`}>
-                    <h3 className="stadium-title">{service.title}</h3>
+                    <h3 className="stadium-title"><a href={`/services/${service.slug}`}>{service.title}</a></h3>
                     <p className="stadium-price">{service.price}</p>
                     <p className="stadium-detail">{service.duration ?? service.detail}</p>
                     <p className="stadium-desc">{service.description}</p>

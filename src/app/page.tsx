@@ -9,10 +9,16 @@ import {BlogSection} from "@/components/BlogSection";
 import {LocationMap} from "@/components/LocationMap";
 import {ContactBooking} from "@/components/ContactSection";
 
+import { homeDescription, pageMetadata, spa } from "@/data/site";
+import { JsonLd } from "@/components/JsonLd";
+
+export const metadata = pageMetadata("Spa in Thrissur | Massage on MG Road | Allen Wellness Care", homeDescription, "/");
+
 export default function Home(){
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
+      <JsonLd data={spa}/>
       <Navigation/>
       <main id="main">
         <Hero/>

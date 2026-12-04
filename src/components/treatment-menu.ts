@@ -1,5 +1,6 @@
 type Treatment = {
   id: string;
+  slug: string;
   title: string;
   category: "Massage" | "Body Care";
   price: string;
@@ -14,6 +15,7 @@ type Treatment = {
 export const treatments: Treatment[] = [
   {
     id: "normal-massage",
+    slug: "normal-massage",
     title: "Normal Massage",
     category: "Massage",
     price: "₹1,000",
@@ -28,6 +30,7 @@ export const treatments: Treatment[] = [
   },
   {
     id: "deep-tissue",
+    slug: "deep-tissue-massage",
     title: "Deep Tissue Massage",
     category: "Massage",
     price: "₹1,500",
@@ -42,6 +45,7 @@ export const treatments: Treatment[] = [
   },
   {
     id: "butterfly-massage",
+    slug: "four-hand-butterfly-massage",
     title: "Four-Hand Butterfly Massage",
     category: "Massage",
     price: "₹2,000",
@@ -56,6 +60,7 @@ export const treatments: Treatment[] = [
   },
   {
     id: "scrub-and-oil",
+    slug: "scrub-and-oil-massage",
     title: "Scrub & Oil Massage",
     category: "Body Care",
     price: "₹2,500",

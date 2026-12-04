@@ -502,13 +502,13 @@ export function InteractiveAppSection() {
                                     <Leaf size={12} />
                                   </div>
                                   <div className="min-w-0">
-                                    <h4
+                                    <p
                                       className={`text-[9.5px] font-bold truncate leading-tight ${
                                         isHighlighted ? "text-[#193826]" : "text-stone-800"
                                       }`}
                                     >
                                       {serv.title}
-                                    </h4>
+                                    </p>
                                     <p className="text-[7.5px] text-stone-500 truncate">
                                       {serv.duration ?? serv.detail}
                                     </p>
@@ -542,7 +542,7 @@ export function InteractiveAppSection() {
 
                     {/* Bottom Quick Call To Action inside phone */}
                     <div className="bg-gradient-to-br from-[#193826] to-[#12281b] rounded-2xl p-3 text-white text-center space-y-1.5 shadow-md">
-                      <h4 className="text-[10px] font-bold text-white">Experience Timeless Calm</h4>
+                      <p className="text-[10px] font-bold text-white">Experience Timeless Calm</p>
                       <p className="text-[7.5px] text-white/80 leading-relaxed max-w-[210px] mx-auto">
                         Choose a massage or body care treatment for your visit.
                       </p>
@@ -578,9 +578,9 @@ export function InteractiveAppSection() {
                         {!bookingConfirmed ? (
                           <>
                             <div>
-                              <h4 className="text-[11px] font-bold text-[#193826] leading-tight">
+                              <p className="text-[11px] font-bold text-[#193826] leading-tight">
                                 {bookingService.title}
-                              </h4>
+                              </p>
                               <p className="text-[8px] text-stone-500">
                                 {[bookingService.price, bookingService.duration].filter(Boolean).join(" · ")}
                               </p>
@@ -628,9 +628,9 @@ export function InteractiveAppSection() {
                             <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
                               <Check size={16} />
                             </div>
-                            <h4 className="text-[11px] font-bold text-[#193826]">
+                            <p className="text-[11px] font-bold text-[#193826]">
                               Ritual Reserved!
-                            </h4>
+                            </p>
                             <p className="text-[8px] text-stone-600 leading-snug">
                               Reserved for {selectedTimeSlot}. Our concierge will welcome you with complimentary herbal tea.
                             </p>
