@@ -5,7 +5,10 @@ import { ChatBotFloat } from "@/components/ChatBotFloat";
 
 export const metadata: Metadata = {
   title: "Allen Wellness Care | Spa & Wellness",
-  description: "Discover the rituals, atmosphere and philosophy of Allen Wellness Care. A little room for yourself."
+  description: "Discover the rituals, atmosphere and philosophy of Allen Wellness Care. A little room for yourself.",
+  verification: {
+    google: "1egfmDgKSpQm2OI8CB6WzBjkVQHZQ4nV-neLWjtD8mE",
+  },
 };
 
 export default function RootLayout({children}:{children:React.ReactNode}) {
