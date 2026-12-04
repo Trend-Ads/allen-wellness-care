@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { ChatBotFloat } from "@/components/ChatBotFloat";
@@ -12,5 +13,22 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="en"><body>{children}<ChatBotFloat/><WhatsAppFloat/></body></html>;
+  return (
+    <html lang="en">
+      <body>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TB4LD5WH"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-datalayer" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        {children}
+        <ChatBotFloat/>
+        <WhatsAppFloat/>
+      </body>
+    </html>
+  );
 }
